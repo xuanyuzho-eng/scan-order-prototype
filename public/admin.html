@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>商家后台</title>
+    <link rel="stylesheet" href="/app.css?v=2">
+  </head>
+  <body class="admin-page">
+    <main id="adminApp" class="admin-shell">
+      <section class="login-panel" id="loginPanel">
+        <div>
+          <p class="eyebrow">商家后台</p>
+          <h1>登录管理台</h1>
+          <p class="muted">演示账号：admin / 123456</p>
+        </div>
+        <form id="loginForm" class="login-form">
+          <label class="field">
+            <span>账号</span>
+            <input id="username" value="admin" autocomplete="username">
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="password" value="123456" type="password" autocomplete="current-password">
+          </label>
+          <button class="primary-button full" type="submit">登录</button>
+        </form>
+      </section>
+
+      <section class="admin-main" id="adminMain" hidden>
+        <header class="admin-header">
+          <div>
+            <p class="eyebrow">单店版扫码点餐</p>
+            <h1 id="adminRestaurantName">商家后台</h1>
+            <p class="muted" id="adminAddress">--</p>
+          </div>
+          <div class="admin-actions">
+            <a class="ghost-button" href="/?tableId=T01" target="_blank">顾客端</a>
+            <button class="ghost-button" id="logoutBtn">退出</button>
+          </div>
+        </header>
+
+        <section class="summary-grid">
+          <article>
+            <span>待接单</span>
+            <strong id="pendingCount">0</strong>
+          </article>
+          <article>
+            <span>制作中</span>
+            <strong id="cookingCount">0</strong>
+          </article>
+          <article>
+            <span>已完成</span>
+            <strong id="completedCount">0</strong>
+          </article>
+        </section>
+
+        <nav class="admin-tabs" id="adminTabs">
+          <button class="active" data-tab="orders">订单看板</button>
+          <button data-tab="menu">菜品管理</button>
+          <button data-tab="tables">桌台二维码</button>
+        </nav>
+
+        <section class="tab-panel" id="ordersTab">
+          <div class="board-grid">
+            <section class="order-column">
+              <header>
+                <h2>新订单</h2>
+                <span id="pendingBadge">0</span>
+              </header>
+              <div id="pendingOrders" class="order-list"></div>
+            </section>
+            <section class="order-column">
+              <header>
+                <h2>制作中</h2>
+                <span id="cookingBadge">0</span>
+              </header>
+              <div id="cookingOrders" class="order-list"></div>
+            </section>
+            <section class="order-column">
+              <header>
+                <h2>已完成</h2>
+                <span id="completedBadge">0</span>
+              </header>
+              <div id="completedOrders" class="order-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="menuTab" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">菜单</p>
+              <h2>菜品上下架与价格</h2>
+            </div>
+            <button class="ghost-button" id="refreshMenuBtn">刷新</button>
+          </div>
+          <div class="product-admin-list" id="productAdminList"></div>
+        </section>
+
+        <section class="tab-panel" id="tablesTab" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">桌台</p>
+              <h2>每张桌子的扫码入口</h2>
+            </div>
+            <form id="addTableForm" class="inline-form">
+              <input id="newTableName" placeholder="新桌台名称，如 5号桌">
+              <input id="newTableSeats" type="number" min="1" value="4" aria-label="座位数">
+              <button class="primary-button" type="submit">新增桌台</button>
+            </form>
+          </div>
+          <div class="table-grid" id="tableGrid"></div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" hidden></div>
+    <script src="/admin.js"></script>
+  </body>
+</html>

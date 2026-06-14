@@ -1,0 +1,251 @@
+{
+  "restaurant": {
+    "id": "rest_001",
+    "name": "云间小馆",
+    "address": "上海市静安区示例路 88 号",
+    "phone": "021-8888-0000",
+    "notice": "欢迎扫码点餐。本原型暂不接支付，提交订单后到店付款或前台确认。"
+  },
+  "tables": [
+    {
+      "id": "T01",
+      "name": "1号桌",
+      "seats": 2,
+      "enabled": true
+    },
+    {
+      "id": "T02",
+      "name": "2号桌",
+      "seats": 4,
+      "enabled": true
+    },
+    {
+      "id": "T03",
+      "name": "3号桌",
+      "seats": 6,
+      "enabled": true
+    },
+    {
+      "id": "T04",
+      "name": "4号桌",
+      "seats": 4,
+      "enabled": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat_signature",
+      "name": "招牌热卖",
+      "sort": 1
+    },
+    {
+      "id": "cat_staple",
+      "name": "主食套餐",
+      "sort": 2
+    },
+    {
+      "id": "cat_snack",
+      "name": "小吃甜品",
+      "sort": 3
+    },
+    {
+      "id": "cat_drink",
+      "name": "饮品",
+      "sort": 4
+    }
+  ],
+  "products": [
+    {
+      "id": "dish_beef_noodle",
+      "categoryId": "cat_signature",
+      "name": "招牌牛肉面",
+      "description": "慢炖牛腱配手工面，汤底浓郁。",
+      "image": "/assets/dish-beef-noodle.png",
+      "available": true,
+      "tastes": [
+        "正常辣",
+        "微辣",
+        "不辣",
+        "加葱",
+        "不加香菜"
+      ],
+      "specs": [
+        {
+          "id": "regular",
+          "name": "标准份",
+          "price": 32
+        },
+        {
+          "id": "large",
+          "name": "加量份",
+          "price": 39
+        }
+      ]
+    },
+    {
+      "id": "dish_chicken_rice",
+      "categoryId": "cat_signature",
+      "name": "照烧鸡腿饭",
+      "description": "外焦里嫩鸡腿排，搭配时蔬和米饭。",
+      "image": "/assets/dish-chicken-rice.png",
+      "available": true,
+      "tastes": [
+        "正常酱",
+        "少酱",
+        "加辣",
+        "米饭少"
+      ],
+      "specs": [
+        {
+          "id": "single",
+          "name": "单人餐",
+          "price": 36
+        },
+        {
+          "id": "combo",
+          "name": "含饮品",
+          "price": 45
+        }
+      ]
+    },
+    {
+      "id": "dish_pork_set",
+      "categoryId": "cat_staple",
+      "name": "黑椒猪排套餐",
+      "description": "厚切猪排、煎蛋、沙拉和例汤。",
+      "image": "/assets/dish-pork-set.png",
+      "available": true,
+      "tastes": [
+        "黑椒汁",
+        "蘑菇汁",
+        "少盐",
+        "不要沙拉酱"
+      ],
+      "specs": [
+        {
+          "id": "standard",
+          "name": "标准套餐",
+          "price": 42
+        }
+      ]
+    },
+    {
+      "id": "dish_salad",
+      "categoryId": "cat_staple",
+      "name": "牛油果鸡胸沙拉",
+      "description": "轻食沙拉，含鸡胸、牛油果、玉米和生菜。",
+      "image": "/assets/dish-salad.png",
+      "available": true,
+      "tastes": [
+        "油醋汁",
+        "凯撒汁",
+        "酱汁分装"
+      ],
+      "specs": [
+        {
+          "id": "regular",
+          "name": "标准份",
+          "price": 38
+        },
+        {
+          "id": "extra_chicken",
+          "name": "加鸡胸",
+          "price": 46
+        }
+      ]
+    },
+    {
+      "id": "dish_fries",
+      "categoryId": "cat_snack",
+      "name": "海盐薯条",
+      "description": "现炸薯条，外脆内软。",
+      "image": "/assets/dish-fries.png",
+      "available": true,
+      "tastes": [
+        "番茄酱",
+        "芝士粉",
+        "少盐"
+      ],
+      "specs": [
+        {
+          "id": "small",
+          "name": "小份",
+          "price": 16
+        },
+        {
+          "id": "large",
+          "name": "大份",
+          "price": 24
+        }
+      ]
+    },
+    {
+      "id": "dish_pudding",
+      "categoryId": "cat_snack",
+      "name": "焦糖布丁",
+      "description": "冷藏甜品，焦糖香气浓。",
+      "image": "/assets/dish-pudding.png",
+      "available": true,
+      "tastes": [
+        "标准甜",
+        "少焦糖"
+      ],
+      "specs": [
+        {
+          "id": "single",
+          "name": "单份",
+          "price": 18
+        }
+      ]
+    },
+    {
+      "id": "drink_lemon_tea",
+      "categoryId": "cat_drink",
+      "name": "手打柠檬茶",
+      "description": "鲜柠檬搭配红茶，清爽解腻。",
+      "image": "/assets/drink-lemon-tea.png",
+      "available": true,
+      "tastes": [
+        "正常冰",
+        "少冰",
+        "去冰",
+        "半糖",
+        "无糖"
+      ],
+      "specs": [
+        {
+          "id": "medium",
+          "name": "中杯",
+          "price": 15
+        },
+        {
+          "id": "large",
+          "name": "大杯",
+          "price": 19
+        }
+      ]
+    },
+    {
+      "id": "drink_latte",
+      "categoryId": "cat_drink",
+      "name": "燕麦拿铁",
+      "description": "浓缩咖啡与燕麦奶。",
+      "image": "/assets/drink-latte.png",
+      "available": true,
+      "tastes": [
+        "热",
+        "冰",
+        "少冰",
+        "无糖"
+      ],
+      "specs": [
+        {
+          "id": "regular",
+          "name": "标准杯",
+          "price": 24
+        }
+      ]
+    }
+  ],
+  "orders": []
+}

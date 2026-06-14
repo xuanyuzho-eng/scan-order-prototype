@@ -1,0 +1,13 @@
+{
+  "name": "scan-order-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Single-store scan-to-order restaurant prototype with customer H5 and merchant admin.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "assets": "node scripts/generate-assets.js"
+  }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>扫码点餐</title>
+    <link rel="stylesheet" href="/app.css?v=2">
+  </head>
+  <body class="customer-page">
+    <main id="customerApp" class="phone-shell">
+      <section class="customer-hero">
+        <div>
+          <p class="eyebrow">扫码点餐</p>
+          <h1 id="restaurantName">加载中...</h1>
+          <p id="restaurantNotice" class="muted">正在读取菜单</p>
+        </div>
+        <div class="table-badge">
+          <span>桌号</span>
+          <strong id="tableName">--</strong>
+        </div>
+      </section>
+
+      <section class="order-status-card" id="latestOrderCard" hidden>
+        <div>
+          <p class="eyebrow">当前订单</p>
+          <h2 id="latestOrderNo">--</h2>
+          <p id="latestOrderStatus" class="muted">--</p>
+        </div>
+        <button class="ghost-button" id="refreshOrdersBtn">刷新</button>
+      </section>
+
+      <section class="menu-layout">
+        <nav class="category-rail" id="categoryRail" aria-label="菜品分类"></nav>
+        <div class="dish-list" id="dishList"></div>
+      </section>
+
+      <section class="cart-bar" id="cartBar">
+        <button class="cart-summary" id="openCartBtn">
+          <span id="cartCount">0</span>
+          <strong id="cartTotal">¥0</strong>
+          <small>查看购物车</small>
+        </button>
+        <button class="primary-button" id="submitOrderBtn" disabled>提交订单</button>
+      </section>
+    </main>
+
+    <div class="drawer-mask" id="drawerMask" hidden></div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="购物车" hidden>
+      <header>
+        <div>
+          <p class="eyebrow">购物车</p>
+          <h2>确认菜品</h2>
+        </div>
+        <button class="icon-button" id="closeCartBtn" aria-label="关闭">×</button>
+      </header>
+      <div class="cart-items" id="cartItems"></div>
+      <label class="field">
+        <span>整单备注</span>
+        <textarea id="orderRemark" rows="3" placeholder="例如：少盐、赶时间、餐具数量"></textarea>
+      </label>
+      <div class="cart-footer">
+        <div>
+          <span class="muted">合计</span>
+          <strong id="drawerTotal">¥0</strong>
+        </div>
+        <button class="primary-button" id="drawerSubmitBtn">提交订单</button>
+      </div>
+    </aside>
+
+    <section class="option-modal" id="optionModal" hidden>
+      <div class="option-panel">
+        <button class="icon-button close-option" id="closeOptionBtn" aria-label="关闭">×</button>
+        <img id="optionImage" src="" alt="">
+        <div class="option-content">
+          <p class="eyebrow">选择规格</p>
+          <h2 id="optionName">菜品</h2>
+          <p id="optionDesc" class="muted"></p>
+          <div>
+            <h3>规格</h3>
+            <div class="chip-group" id="specOptions"></div>
+          </div>
+          <div>
+            <h3>口味</h3>
+            <div class="chip-group" id="tasteOptions"></div>
+          </div>
+          <div class="quantity-row">
+            <span>数量</span>
+            <div class="stepper">
+              <button id="decreaseQty">-</button>
+              <strong id="optionQty">1</strong>
+              <button id="increaseQty">+</button>
+            </div>
+          </div>
+          <button class="primary-button full" id="addToCartBtn">加入购物车</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" hidden></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
